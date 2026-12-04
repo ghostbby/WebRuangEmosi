@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangEmosi — Dashboard Pembelajaran & BK SMP Kelas VIII</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --warm: #f59e0b;
+      --warm-soft: #fffbeb;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --max-w: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== HEADER ==================== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.45rem 0.72rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-external {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-size: 0.84rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+    }
+
+    .btn-external:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* ==================== MAIN ==================== */
+    main.main-content {
+      flex: 1;
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    /* Hanya panel dengan kelas .active yang tampil */
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* ==================== BERANDA / DASHBOARD ==================== */
+    .welcome-card {
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 55%, #fffbeb 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 1.5rem;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .welcome-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
+    }
+
+    .welcome-title span {
+      color: var(--primary);
+    }
+
+    .welcome-text {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .welcome-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .checkin-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checkin-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .mood-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mood-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .mood-chip:hover,
+    .mood-chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mood-response {
+      font-size: 0.84rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-weight: 600;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 0.2rem;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .section-top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dash-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #c7d2fe;
+    }
+
+    .dash-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .module-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .module-icon.teal {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .module-icon.amber {
+      background: var(--warm-soft);
+      color: #b45309;
+    }
+
+    .dash-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .dash-card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .dash-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .status-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-tag.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+
+    /* ==================== DETAIL MEDIA VIEW ==================== */
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .media-module {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .module-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .module-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .module-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .module-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+      max-width: 68ch;
+    }
+
+    .embed-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+
+    .embed-wrapper.video-frame {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      background: #0f172a;
+    }
+
+    .embed-wrapper.video-frame iframe {
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .embed-wrapper.app-frame {
+      height: 640px;
+      background: #f1f5f9;
+    }
+
+    .embed-wrapper.app-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .embed-fallback {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .embed-fallback.alert-blocked {
+      background: var(--warm-soft);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    /* ==================== BANK SOAL ==================== */
+    .quiz-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .question-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 0.72rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-badge {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-badge {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 0.8rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-soft);
+      border-left: 4px solid var(--success);
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      color: #7f1d1d;
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .result-card {
+      display: none;
+      margin-top: 1.4rem;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0.3rem 0;
+    }
+
+    .result-msg {
+      color: var(--text);
+      font-size: 0.95rem;
+      max-width: 56ch;
+      margin: 0 auto 1.1rem;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer.site-footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 2.75rem 1.25rem 1.5rem;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 0.55rem;
+    }
+
+    .footer-motto {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: #5eead4;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.89rem;
+    }
+
+    .footer-list a,
+    .footer-link-btn {
+      color: #cbd5e1;
+      text-decoration: none;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .footer-list a:hover,
+    .footer-link-btn:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 960px) {
+      .welcome-card {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      nav.main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 1.25rem 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: var(--shadow-md);
+      }
+
+      nav.main-nav.open {
+        display: flex;
+      }
+
+      .nav-btn {
+        text-align: left;
+        padding: 0.65rem 0.85rem;
+      }
+
+      .dashboard-stats,
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .embed-wrapper.app-frame {
+        height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Beranda RuangEmosi">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="11.5" stroke="#ffffff" stroke-width="2" />
+            <polygon points="14,6.5 16.6,12.2 22,14 16.6,15.8 14,21.5 11.4,15.8 6,14 11.4,12.2" fill="#ffffff" />
+            <circle cx="14" cy="14" r="2.2" fill="#0d9488" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">RuangEmosi</span>
+          <span class="brand-tag">Emosi • Refleksi • Arah Masa Depan</span>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka atau tutup menu navigasi" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-btn active" data-target="view-beranda">Beranda</button>
+        <button type="button" class="nav-btn" data-target="view-video">Video Animasi</button>
+        <button type="button" class="nav-btn" data-target="view-ebook">E-Book</button>
+        <button type="button" class="nav-btn" data-target="view-infografis">Infografis</button>
+        <button type="button" class="nav-btn" data-target="view-game">Game</button>
+        <button type="button" class="nav-btn" data-target="view-soal">Bank Soal</button>
+        <button type="button" class="nav-btn" data-target="view-kelas">Kelas Digital</button>
+        <button type="button" class="nav-btn" data-target="view-tentang">Tentang</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 2. MAIN (BODY WEBSITE) ==================== -->
+  <main class="main-content">
+
+    <!-- BERANDA / DASHBOARD (TAMPIL PERTAMA KALI) -->
+    <section class="view-panel active" id="view-beranda" aria-label="Beranda Dashboard">
+      <div class="welcome-card">
+        <div>
+          <span class="welcome-pill">👋 Halo, Peserta Didik SMP Kelas VIII</span>
+          <h1 class="welcome-title">Selamat Datang di <span>RuangEmosi</span></h1>
+          <p class="welcome-text">
+            Ruang belajar santai dan aman untuk mengenal perasaanmu, melatih cara mengelola emosi dengan bijak, serta menyiapkan kesiapan diri menuju masa depan dan pengembangan karier. Klik salah satu bagian di bawah untuk membukanya.
+          </p>
+          <div class="welcome-actions">
+            <button type="button" class="btn btn-primary" data-open-view="view-video">Mulai dari Video Animasi</button>
+            <button type="button" class="btn btn-secondary" data-open-view="view-soal">Coba Bank Soal</button>
+          </div>
+        </div>
+
+        <div class="checkin-box">
+          <span class="checkin-label">Bagaimana kabarmu hari ini?</span>
+          <div class="mood-pills" id="moodPills">
+            <button type="button" class="mood-chip" data-mood="senang">😊 Senang &amp; Semangat</button>
+            <button type="button" class="mood-chip" data-mood="tenang">🌿 Cukup Tenang</button>
+            <button type="button" class="mood-chip" data-mood="lelah">😮‍💨 Sedikit Lelah</button>
+            <button type="button" class="mood-chip" data-mood="kesal">⚡ Kesal / Cemas</button>
+          </div>
+          <div class="mood-response" id="moodResponse">
+            Pilih perasaan yang paling dekat dengan kondisimu saat ini untuk mendapat sapaan singkat.
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-label">Media Dikunjungi</div>
+          <div class="stat-value" id="visitedCountText">0 / 5 Media</div>
+          <div class="stat-sub">Klik tombol pada kartu di bawah untuk membuka</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Progres Bank Soal</div>
+          <div class="stat-value" id="dashQuizProgress">0 / 6 Soal</div>
+          <div class="stat-sub" id="dashQuizScore">Skor terakhir: belum dikerjakan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Layanan Pendamping</div>
+          <div class="stat-value">BK Kelas VIII</div>
+          <div class="stat-sub">Belajar bertahap sesuai ritmemu</div>
+        </div>
+      </div>
+
+      <div class="section-top-bar">
+        <div>
+          <span class="section-kicker">Dashboard Media Digital</span>
+          <h2 class="section-title">Pilih Bagian yang Ingin Kamu Buka</h2>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <div class="dash-card-top">
+            <div class="module-icon" aria-hidden="true">🎬</div>
+            <div>
+              <h3 class="dash-card-title">A. Video Animasi</h3>
+              <p class="dash-card-desc">Cerita singkat tentang menghadapi rasa kesal dan memilih respons yang tepat.</p>
+            </div>
+          </div>
+          <div class="dash-card-footer">
+            <span class="status-tag" id="badge-view-video">Belum dibuka</span>
+            <button type="button" class="btn btn-primary" data-open-view="view-video">Buka Video</button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-top">
+            <div class="module-icon teal" aria-hidden="true">📘</div>
+            <div>
+              <h3 class="dash-card-title">B. E-Book Interaktif</h3>
+              <p class="dash-card-desc">Panduan bacaan interaktif, studi kasus, dan refleksi diri mengenali emosi.</p>
+            </div>
+          </div>
+          <div class="dash-card-footer">
+            <span class="status-tag" id="badge-view-ebook">Belum dibuka</span>
+            <button type="button" class="btn btn-primary" data-open-view="view-ebook">Buka E-Book</button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-top">
+            <div class="module-icon amber" aria-hidden="true">📊</div>
+            <div>
+              <h3 class="dash-card-title">C. Infografis Interaktif</h3>
+              <p class="dash-card-desc">Peta visual interaktif langkah-langkah mengelola emosi secara terstruktur.</p>
+            </div>
+          </div>
+          <div class="dash-card-footer">
+            <span class="status-tag" id="badge-view-infografis">Belum dibuka</span>
+            <button type="button" class="btn btn-primary" data-open-view="view-infografis">Buka Infografis</button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-top">
+            <div class="module-icon" aria-hidden="true">🎮</div>
+            <div>
+              <h3 class="dash-card-title">D. Game Interaktif</h3>
+              <p class="dash-card-desc">Permainan simulasi untuk berlatih mengambil sikap saat emosi muncul.</p>
+            </div>
+          </div>
+          <div class="dash-card-footer">
+            <span class="status-tag" id="badge-view-game">Belum dibuka</span>
+            <button type="button" class="btn btn-primary" data-open-view="view-game">Mainkan Game</button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-top">
+            <div class="module-icon amber" aria-hidden="true">📝</div>
+            <div>
+              <h3 class="dash-card-title">E. Bank Soal</h3>
+              <p class="dash-card-desc">Latihan pilihan ganda dengan umpan balik langsung dan skor akhir.</p>
+            </div>
+          </div>
+          <div class="dash-card-footer">
+            <span class="status-tag" id="badge-view-soal">Siap dikerjakan</span>
+            <button type="button" class="btn btn-primary" data-open-view="view-soal">Kerjakan Soal</button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-top">
+            <div class="module-icon teal" aria-hidden="true">🏫</div>
+            <div>
+              <h3 class="dash-card-title">F. Kelas Digital</h3>
+              <p class="dash-card-desc">Ruang belajar digital terintegrasi untuk mengikuti materi dan aktivitas kelas.</p>
+            </div>
+          </div>
+          <div class="dash-card-footer">
+            <span class="status-tag" id="badge-view-kelas">Belum dibuka</span>
+            <button type="button" class="btn btn-primary" data-open-view="view-kelas">Masuk Kelas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A. VIDEO ANIMASI -->
+    <section class="view-panel" id="view-video" aria-label="Video Animasi">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-secondary" data-open-view="view-beranda">← Kembali ke Beranda</button>
+        <a href="https://youtu.be/MY5Ar9YfheY?si=Zf8gphU2LX4RPncu" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+          Buka Media ↗
+        </a>
+      </div>
+
+      <article class="media-module">
+        <div class="module-header">
+          <div class="module-title-group">
+            <div class="module-icon" aria-hidden="true">🎬</div>
+            <div>
+              <h2 class="module-title">A. Video Animasi</h2>
+              <p class="module-desc">
+                Tonton kisah keseharian tentang mengenali emosi, menenangkan diri, memahami penyebabnya, memilih respons yang tepat, dan menyampaikan perasaan secara jujur dan sopan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-wrapper video-frame" id="videoFrameBox"></div>
+
+        <div class="embed-fallback">
+          <span>Jika pemutar video bermasalah di perangkatmu, buka video melalui tombol di samping.</span>
+          <a href="https://youtu.be/MY5Ar9YfheY?si=Zf8gphU2LX4RPncu" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+            Buka Media
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- B. E-BOOK INTERAKTIF -->
+    <section class="view-panel" id="view-ebook" aria-label="E-Book Interaktif">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-secondary" data-open-view="view-beranda">← Kembali ke Beranda</button>
+        <a href="https://ghostbby.github.io/EBOOK-INTERAKTIF/" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+          Buka Media ↗
+        </a>
+      </div>
+
+      <article class="media-module">
+        <div class="module-header">
+          <div class="module-title-group">
+            <div class="module-icon teal" aria-hidden="true">📘</div>
+            <div>
+              <h2 class="module-title">B. E-Book Interaktif</h2>
+              <p class="module-desc">
+                Baca materi dan aktivitas refleksi mengenali serta mengelola emosi secara interaktif langsung di dalam halaman ini.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-wrapper app-frame" id="ebookFrameBox"></div>
+
+        <div class="embed-fallback" id="fallbackEbook">
+          <span>Jika e-book tidak dapat dimuat dalam bingkai halaman, klik tombol di samping untuk membukanya.</span>
+          <a href="https://ghostbby.github.io/EBOOK-INTERAKTIF/" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+            Buka Media
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- C. INFOGRAFIS INTERAKTIF -->
+    <section class="view-panel" id="view-infografis" aria-label="Infografis Interaktif">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-secondary" data-open-view="view-beranda">← Kembali ke Beranda</button>
+        <a href="https://ghostbby.github.io/INFOGRAFIS-INTERAKTIF/" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+          Buka Media ↗
+        </a>
+      </div>
+
+      <article class="media-module">
+        <div class="module-header">
+          <div class="module-title-group">
+            <div class="module-icon amber" aria-hidden="true">📊</div>
+            <div>
+              <h2 class="module-title">C. Infografis Interaktif</h2>
+              <p class="module-desc">
+                Klik elemen-elemen interaktif pada infografis untuk melihat penjelasan setiap tahapan pengelolaan emosi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-wrapper app-frame" id="infografisFrameBox"></div>
+
+        <div class="embed-fallback" id="fallbackInfografis">
+          <span>Jika infografis tidak muncul atau diblokir oleh situs sumber, buka melalui tombol di samping.</span>
+          <a href="https://ghostbby.github.io/INFOGRAFIS-INTERAKTIF/" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+            Buka Media
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- D. GAME INTERAKTIF -->
+    <section class="view-panel" id="view-game" aria-label="Game Interaktif">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-secondary" data-open-view="view-beranda">← Kembali ke Beranda</button>
+        <a href="https://ghostbby.github.io/WEB-GAME-SIMULASI-NEW/" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+          Buka Media ↗
+        </a>
+      </div>
+
+      <article class="media-module">
+        <div class="module-header">
+          <div class="module-title-group">
+            <div class="module-icon" aria-hidden="true">🎮</div>
+            <div>
+              <h2 class="module-title">D. Game Interaktif</h2>
+              <p class="module-desc">
+                Mainkan simulasi interaktif untuk menguji pilihan respons emosimu pada berbagai situasi sehari-hari.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-wrapper app-frame" id="gameFrameBox"></div>
+
+        <div class="embed-fallback" id="fallbackGame">
+          <span>Apabila game tidak tampil sempurna di dalam bingkai, buka melalui tombol di samping.</span>
+          <a href="https://ghostbby.github.io/WEB-GAME-SIMULASI-NEW/" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+            Buka Media
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- E. BANK SOAL -->
+    <section class="view-panel" id="view-soal" aria-label="Bank Soal">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-secondary" data-open-view="view-beranda">← Kembali ke Beranda</button>
+      </div>
+
+      <article class="media-module">
+        <div class="module-header">
+          <div class="module-title-group">
+            <div class="module-icon amber" aria-hidden="true">📝</div>
+            <div>
+              <h2 class="module-title">E. Bank Soal</h2>
+              <p class="module-desc">
+                Jawab soal pilihan ganda berikut untuk mengevaluasi pemahamanmu tentang pengenalan dan pengelolaan emosi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-meta-bar">
+          <span id="quizAnsweredCount">Terjawab: 0 / 6 Soal</span>
+          <span id="quizLiveScore">Skor Sementara: 0</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="btnFinishQuiz">Lihat Hasil Evaluasi</button>
+          <button type="button" class="btn btn-secondary" id="btnResetQuiz">Ulangi Bank Soal</button>
+        </div>
+
+        <div class="result-card" id="quizResultCard" aria-live="polite">
+          <div class="section-kicker">Hasil Evaluasi Pemahaman</div>
+          <div class="result-score" id="finalScoreText">0 / 100</div>
+          <p class="result-msg" id="finalFeedbackText"></p>
+          <button type="button" class="btn btn-primary" id="btnRetakeFromResult">Kerjakan Lagi</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- F. KELAS DIGITAL (SETELAH BANK SOAL) -->
+    <section class="view-panel" id="view-kelas" aria-label="Kelas Digital">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-secondary" data-open-view="view-beranda">← Kembali ke Beranda</button>
+        <a href="https://ghostbby.github.io/lmsterbaru/" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+          Buka Media ↗
+        </a>
+      </div>
+
+      <article class="media-module">
+        <div class="module-header">
+          <div class="module-title-group">
+            <div class="module-icon teal" aria-hidden="true">🏫</div>
+            <div>
+              <h2 class="module-title">F. Kelas Digital</h2>
+              <p class="module-desc">
+                Akses materi pembelajaran dan aktivitas kelas digital secara langsung di dalam halaman ini.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-wrapper app-frame" id="kelasFrameBox"></div>
+
+        <div class="embed-fallback" id="fallbackKelas">
+          <span>Jika kelas digital tidak dapat dimuat di dalam iframe, klik tombol di samping untuk membukanya.</span>
+          <a href="https://ghostbby.github.io/lmsterbaru/" target="_blank" rel="noopener noreferrer" class="btn btn-external">
+            Buka Media
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- TENTANG RUANG EMOSI -->
+    <section class="view-panel" id="view-tentang" aria-label="Tentang RuangEmosi">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-secondary" data-open-view="view-beranda">← Kembali ke Beranda</button>
+      </div>
+
+      <article class="media-module">
+        <div class="module-header">
+          <div class="module-title-group">
+            <div class="module-icon teal" aria-hidden="true">🌱</div>
+            <div>
+              <h2 class="module-title">Tentang RuangEmosi</h2>
+              <p class="module-desc">
+                <strong>RuangEmosi VIII</strong> — Layanan Bimbingan &amp; Konseling SMP Kelas VIII
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="module-desc" style="margin-bottom: 0.75rem;">
+          “Ruang aman belajar mengenali dan mengelola emosi.” — Tim Bimbingan &amp; Konseling SMP
+        </p>
+        <p class="module-desc">
+          Portal ini dirancang untuk membantu peserta didik mengenali emosi sehari-hari, berlatih merespons dengan sehat, dan menumbuhkan kesiapan diri serta arah pengembangan karier sejak jenjang SMP.
+        </p>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ==================== 3. FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="14" r="11.5" stroke="#ffffff" stroke-width="2" />
+                <polygon points="14,6.5 16.6,12.2 22,14 16.6,15.8 14,21.5 11.4,15.8 6,14 11.4,12.2" fill="#ffffff" />
+                <circle cx="14" cy="14" r="2.2" fill="#0d9488" />
+              </svg>
+            </div>
+            <div class="footer-title" style="margin-bottom: 0;">Tentang RuangEmosi</div>
+          </div>
+          <p class="footer-desc">
+            <strong>RuangEmosi VIII</strong> — Layanan Bimbingan &amp; Konseling SMP Kelas VIII
+          </p>
+          <p class="footer-motto">
+            “Ruang aman belajar mengenali dan mengelola emosi.” • Tim Bimbingan &amp; Konseling SMP
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Menu Dashboard</div>
+          <ul class="footer-list">
+            <li><button type="button" class="footer-link-btn" data-open-view="view-beranda">Beranda</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-view="view-video">Video Animasi</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-view="view-ebook">E-Book Interaktif</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-view="view-infografis">Infografis Interaktif</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-view="view-game">Game Interaktif</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-view="view-soal">Bank Soal</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-view="view-kelas">Kelas Digital</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Kontak &amp; Media Sosial</div>
+          <ul class="footer-list">
+            <li>Email: <a href="mailto:halo.ruangemosi@bk-smp.sch.id">halo.ruangemosi@bk-smp.sch.id</a></li>
+            <li>TikTok: <a href="https://www.tiktok.com/@ruangemosi.bk" target="_blank" rel="noopener noreferrer">@ruangemosi.bk</a></li>
+            <li>Instagram: <a href="https://www.instagram.com/ruangemosi.id" target="_blank" rel="noopener noreferrer">@ruangemosi.id</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> RuangEmosi VIII • Tim Bimbingan &amp; Konseling SMP.</span>
+        <span>Portal Pembelajaran Digital Peserta Didik</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 4. JAVASCRIPT ==================== -->
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Konfigurasi media (hanya dimuat saat bagiannya diklik)
+    const embedConfigs = {
+      'view-video': {
+        containerId: 'videoFrameBox',
+        fallbackId: null,
+        url: 'https://youtu.be/MY5Ar9YfheY?si=Zf8gphU2LX4RPncu',
+        html: `<iframe width="560" height="315" src="https://www.youtube.com/embed/MY5Ar9YfheY?si=Zf8gphU2LX4RPncu" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+      },
+      'view-ebook': {
+        containerId: 'ebookFrameBox',
+        fallbackId: 'fallbackEbook',
+        url: 'https://ghostbby.github.io/EBOOK-INTERAKTIF/',
+        html: `<iframe id="iframe-view-ebook" src="https://ghostbby.github.io/EBOOK-INTERAKTIF/" title="E-Book Interaktif Mengelola Emosi" allowfullscreen></iframe>`
+      },
+      'view-infografis': {
+        containerId: 'infografisFrameBox',
+        fallbackId: 'fallbackInfografis',
+        url: 'https://ghostbby.github.io/INFOGRAFIS-INTERAKTIF/',
+        html: `<iframe id="iframe-view-infografis" src="https://ghostbby.github.io/INFOGRAFIS-INTERAKTIF/" title="Infografis Interaktif Pengelolaan Emosi" allowfullscreen></iframe>`
+      },
+      'view-game': {
+        containerId: 'gameFrameBox',
+        fallbackId: 'fallbackGame',
+        url: 'https://ghostbby.github.io/WEB-GAME-SIMULASI-NEW/',
+        html: `<iframe id="iframe-view-game" src="https://ghostbby.github.io/WEB-GAME-SIMULASI-NEW/" title="Game Simulasi Interaktif Mengelola Emosi" allowfullscreen></iframe>`
+      },
+      'view-kelas': {
+        containerId: 'kelasFrameBox',
+        fallbackId: 'fallbackKelas',
+        url: 'https://ghostbby.github.io/lmsterbaru/',
+        html: `<iframe id="iframe-view-kelas" src="https://ghostbby.github.io/lmsterbaru/" title="Kelas Digital RuangEmosi" allowfullscreen></iframe>`
+      }
+    };
+
+    const mediaViews = ['view-video', 'view-ebook', 'view-infografis', 'view-game', 'view-kelas'];
+    const visitedMedia = new Set();
+    const mountedMedia = new Set();
+
+    const panels = document.querySelectorAll('.view-panel');
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    function mountMediaIfNeeded(viewId) {
+      const cfg = embedConfigs[viewId];
+      if (!cfg) return;
+
+      const box = document.getElementById(cfg.containerId);
+      if (!box) return;
+
+      if (!mountedMedia.has(viewId)) {
+        box.innerHTML = cfg.html;
+        mountedMedia.add(viewId);
+
+        if (cfg.fallbackId) {
+          const fallbackEl = document.getElementById(cfg.fallbackId);
+          const iframeEl = box.querySelector('iframe');
+          if (iframeEl && fallbackEl) {
+            iframeEl.addEventListener('load', () => {
+              try {
+                const doc = iframeEl.contentDocument || iframeEl.contentWindow?.document;
+                if (doc && doc.body && doc.body.innerHTML.trim() === '') {
+                  showBlockedMessage(fallbackEl, cfg.url);
+                }
+              } catch (e) {
+                // Normal untuk halaman cross-origin yang berhasil dimuat
+              }
+            });
+
+            iframeEl.addEventListener('error', () => {
+              showBlockedMessage(fallbackEl, cfg.url);
+            });
+          }
+        }
+      }
+    }
+
+    function showBlockedMessage(fallbackEl, url) {
+      fallbackEl.classList.add('alert-blocked');
+      fallbackEl.innerHTML = `
+        <span><strong>Media tidak dapat dimuat dalam iframe</strong> karena pembatasan dari situs sumber atau jaringan. Silakan buka melalui tombol di samping.</span>
+        <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn btn-external">Buka Media</a>
+      `;
+    }
+
+    function openView(viewId) {
+      const targetPanel = document.getElementById(viewId);
+      if (!targetPanel) return;
+
+      panels.forEach((p) => p.classList.remove('active'));
+      targetPanel.classList.add('active');
+
+      navButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.target === viewId);
+      });
+
+      if (mediaViews.includes(viewId)) {
+        visitedMedia.add(viewId);
+        const badge = document.getElementById(`badge-${viewId}`);
+        if (badge) {
+          badge.textContent = 'Sudah dibuka';
+          badge.classList.add('done');
+        }
+        updateVisitedStats();
+        mountMediaIfNeeded(viewId);
+      }
+
+      if (mainNav.classList.contains('open')) {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateVisitedStats() {
+      const el = document.getElementById('visitedCountText');
+      if (el) {
+        el.textContent = `${visitedMedia.size} / ${mediaViews.length} Media`;
+      }
+    }
+
+    document.getElementById('brandHome').addEventListener('click', () => openView('view-beranda'));
+    document.getElementById('brandHome').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openView('view-beranda');
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => openView(btn.dataset.target));
+    });
+
+    document.querySelectorAll('[data-open-view]').forEach((el) => {
+      el.addEventListener('click', () => openView(el.dataset.openView));
+    });
+
+    // Sapaan mood interaktif di beranda
+    const moodMessages = {
+      senang: 'Senang mendengarnya! Kamu bisa lanjut eksplorasi E-Book, Infografis, atau Game untuk menguatkan kebiasaan baikmu.',
+      tenang: 'Suasana hati yang tenang bagus untuk mulai belajar. Coba buka Video Animasi atau Kelas Digital di menu.',
+      lelah: 'Wajar kalau merasa lelah. Ambil napas pelan dulu, lalu buka materi ringan seperti Infografis atau Video singkat.',
+      kesal: 'Tidak apa-apa merasa kesal. Yuk tarik napas sejenak, lalu buka Video Animasi atau Game untuk melatih respons yang tepat.'
+    };
+
+    const moodChips = document.querySelectorAll('.mood-chip');
+    const moodResponse = document.getElementById('moodResponse');
+
+    moodChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        moodChips.forEach((c) => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        moodResponse.textContent = moodMessages[chip.dataset.mood] || '';
+      });
+    });
+
+    // ==================== BANK SOAL ====================
+    const quizQuestions = [
+      {
+        question: 'Saat buku kamu tersenggol teman hingga terjatuh dan rasa kesal muncul, langkah awal yang paling tepat dilakukan adalah...',
+        options: [
+          'Langsung membentak teman tersebut di depan kelas',
+          'Mengenali perasaan marah atau kesal yang sedang muncul tanpa terburu-buru bereaksi',
+          'Menyimpan dendam dan membalas di waktu lain',
+          'Mengabaikan perasaan dan membuang buku ke lantai'
+        ],
+        correctIndex: 1,
+        explanation: 'Mengenali emosi sejak awal membantu kita sadar apa yang sedang dirasakan sehingga tidak dikendalikan amarah secara spontan.'
+      },
+      {
+        question: 'Mengapa menarik napas dalam-dalam dan berhenti sejenak penting ketika emosi sedang memuncak?',
+        options: [
+          'Agar orang lain mengira kita tidak peduli',
+          'Untuk menenangkan diri sehingga pikiran menjadi lebih jernih sebelum bertindak',
+          'Supaya kita bisa menghindari tanggung jawab',
+          'Karena marah adalah emosi yang dilarang dirasakan'
+        ],
+        correctIndex: 1,
+        explanation: 'Menenangkan diri membantu menurunkan ketegangan emosi agar kita mampu berpikir rasional dan memilih respons yang sehat.'
+      },
+      {
+        question: 'Setelah merasa lebih tenang, langkah berikutnya dalam mengelola emosi adalah...',
+        options: [
+          'Menyalahkan keadaan tanpa mencari tahu duduk perkaranya',
+          'Memahami penyebab emosi tersebut secara objektif',
+          'Menutup diri dan menolak diajak berbicara selamanya',
+          'Memaksakan diri untuk selalu terlihat ceria'
+        ],
+        correctIndex: 1,
+        explanation: 'Memahami penyebab emosi membantu kita mengetahui pemicu sebenarnya, apakah tidak sengaja atau ada hal lain.'
+      },
+      {
+        question: 'Contoh cara menyampaikan perasaan yang jujur dan sopan kepada teman saat merasa kecewa adalah...',
+        options: [
+          '"Kamu ceroboh banget sih, bikin aku kesel!"',
+          '"Tadi aku kaget dan agak kesal waktu bukuku jatuh, tolong hati-hati ya ke depannya."',
+          '"Biarin aja, aku nggak mau ngomong lagi sama kamu."',
+          '"Salah sendiri jalan nggak lihat-lihat."'
+        ],
+        correctIndex: 1,
+        explanation: 'Menyampaikan perasaan secara jujur dan sopan membantu menyelesaikan masalah tanpa menyakiti orang lain.'
+      },
+      {
+        question: 'Bagaimana keterkaitan antara kemampuan mengelola emosi di masa SMP dengan pengembangan diri dan karier ke depan?',
+        options: [
+          'Tidak ada kaitannya karena emosi hanya urusan pribadi di rumah',
+          'Membantu berkomunikasi asertif, bekerja sama dalam tim, dan mengambil keputusan bijak saat menghadapi tantangan',
+          'Hanya berguna saat mengikuti lomba pidato saja',
+          'Membuat seseorang tidak perlu lagi belajar merencanakan masa depan'
+        ],
+        correctIndex: 1,
+        explanation: 'Regulasi emosi merupakan bekal penting untuk kerja sama tim, komunikasi sehat, dan kesiapan karier.'
+      },
+      {
+        question: 'Pernyataan manakah yang paling tepat mengenai seluruh jenis emosi manusia?',
+        options: [
+          'Emosi sedih, marah, atau kecewa adalah tanda kelemahan',
+          'Semua emosi pada dasarnya wajar; yang terpenting adalah cara kita mengelolanya',
+          'Hanya emosi senang yang boleh dirasakan oleh pelajar',
+          'Emosi tidak perlu dipahami karena akan hilang sendiri'
+        ],
+        correctIndex: 1,
+        explanation: 'Setiap emosi adalah hal wajar; kunci utamanya ada pada cara kita mengelolanya dengan bijak.'
+      }
+    ];
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const userAnswers = new Array(quizQuestions.length).fill(null);
+
+    const quizContainer = document.getElementById('quizContainer');
+    const quizAnsweredCount = document.getElementById('quizAnsweredCount');
+    const quizLiveScore = document.getElementById('quizLiveScore');
+    const quizProgressFill = document.getElementById('quizProgressFill');
+    const quizResultCard = document.getElementById('quizResultCard');
+    const finalScoreText = document.getElementById('finalScoreText');
+    const finalFeedbackText = document.getElementById('finalFeedbackText');
+    const dashQuizProgress = document.getElementById('dashQuizProgress');
+    const dashQuizScore = document.getElementById('dashQuizScore');
+    const badgeSoal = document.getElementById('badge-view-soal');
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+
+      quizQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        const numBadge = document.createElement('span');
+        numBadge.className = 'question-num';
+        numBadge.textContent = `Soal ${qIdx + 1} dari ${quizQuestions.length}`;
+
+        const qTitle = document.createElement('div');
+        qTitle.className = 'question-text';
+        qTitle.textContent = item.question;
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.className = 'feedback-box';
+        feedbackDiv.id = `feedback-${qIdx}`;
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.dataset.qIdx = qIdx;
+          btn.dataset.optIdx = optIdx;
+
+          const badge = document.createElement('span');
+          badge.className = 'option-badge';
+          badge.textContent = letters[optIdx];
+
+          const label = document.createElement('span');
+          label.textContent = optText;
+
+          btn.appendChild(badge);
+          btn.appendChild(label);
+          btn.addEventListener('click', () => handleAnswer(qIdx, optIdx));
+
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(numBadge);
+        card.appendChild(qTitle);
+        card.appendChild(optionsDiv);
+        card.appendChild(feedbackDiv);
+        quizContainer.appendChild(card);
+      });
+
+      updateQuizStats();
+    }
+
+    function handleAnswer(qIdx, optIdx) {
+      if (userAnswers[qIdx] !== null) return;
+
+      userAnswers[qIdx] = optIdx;
+      const item = quizQuestions[qIdx];
+      const isCorrect = optIdx === item.correctIndex;
+
+      const optionButtons = quizContainer.querySelectorAll(`.option-btn[data-q-idx="${qIdx}"]`);
+      optionButtons.forEach((btn) => {
+        const idx = Number(btn.dataset.optIdx);
+        btn.disabled = true;
+
+        if (idx === item.correctIndex) {
+          btn.classList.add('correct');
+        } else if (idx === optIdx && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      const feedbackEl = document.getElementById(`feedback-${qIdx}`);
+      feedbackEl.classList.add('show', isCorrect ? 'correct' : 'wrong');
+      feedbackEl.innerHTML = isCorrect
+        ? `<strong>Tepat!</strong> ${item.explanation}`
+        : `<strong>Kurang tepat.</strong> Jawaban yang benar adalah <strong>${letters[item.correctIndex]}</strong>. ${item.explanation}`;
+
+      updateQuizStats();
+    }
+
+    function calculateCorrectCount() {
+      return userAnswers.reduce((acc, ans, idx) => acc + (ans === quizQuestions[idx].correctIndex ? 1 : 0), 0);
+    }
+
+    function updateQuizStats() {
+      const answered = userAnswers.filter((a) => a !== null).length;
+      const correctCount = calculateCorrectCount();
+      const score = Math.round((correctCount / quizQuestions.length) * 100);
+      const progressPct = Math.round((answered / quizQuestions.length) * 100);
+
+      quizAnsweredCount.textContent = `Terjawab: ${answered} / ${quizQuestions.length} Soal`;
+      quizLiveScore.textContent = `Skor Sementara: ${score}`;
+      quizProgressFill.style.width = `${progressPct}%`;
+
+      dashQuizProgress.textContent = `${answered} / ${quizQuestions.length} Soal`;
+      if (answered > 0) {
+        dashQuizScore.textContent = `Skor saat ini: ${score} / 100`;
+        badgeSoal.textContent = answered === quizQuestions.length ? 'Selesai dijawab' : 'Sedang berjalan';
+        if (answered === quizQuestions.length) badgeSoal.classList.add('done');
+      } else {
+        dashQuizScore.textContent = 'Skor terakhir: belum dikerjakan';
+        badgeSoal.textContent = 'Siap dikerjakan';
+        badgeSoal.classList.remove('done');
+      }
+    }
+
+    function showFinalResult() {
+      const answered = userAnswers.filter((a) => a !== null).length;
+      const correctCount = calculateCorrectCount();
+      const score = Math.round((correctCount / quizQuestions.length) * 100);
+
+      finalScoreText.textContent = `${score} / 100 (${correctCount} dari ${quizQuestions.length} benar)`;
+
+      let msg = '';
+      if (answered < quizQuestions.length) {
+        msg += `Kamu baru menjawab ${answered} dari ${quizQuestions.length} soal. `;
+      }
+
+      if (score >= 85) {
+        msg += 'Keren! Pemahamanmu tentang pengenalan dan pengelolaan emosi sudah sangat matang.';
+      } else if (score >= 65) {
+        msg += 'Bagus! Coba baca kembali umpan balik pada soal yang belum tepat atau buka infografis dan e-book.';
+      } else {
+        msg += 'Tidak apa-apa, pengelolaan emosi memang perlu latihan. Coba tonton video animasi lalu ulangi lagi ya.';
+      }
+
+      finalFeedbackText.textContent = msg;
+      quizResultCard.classList.add('show');
+      quizResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < userAnswers.length; i++) {
+        userAnswers[i] = null;
+      }
+      quizResultCard.classList.remove('show');
+      renderQuiz();
+    }
+
+    document.getElementById('btnFinishQuiz').addEventListener('click', showFinalResult);
+    document.getElementById('btnResetQuiz').addEventListener('click', resetQuiz);
+    document.getElementById('btnRetakeFromResult').addEventListener('click', resetQuiz);
+
+    renderQuiz();
+  </script>
+</body>
+</html>
